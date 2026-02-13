@@ -12,6 +12,7 @@ TagManager:
   - Bullet
   - Food
   - Obstacle
+  - Asteroid
   layers:
   - Default
   - TransparentFX

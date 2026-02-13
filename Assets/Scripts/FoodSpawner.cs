@@ -16,7 +16,7 @@ public class FoodSpawner : MonoBehaviour
 
     public void OnFoodEaten()
     {
-        currentFood = null;  // This is critical!
+        currentFood = null;  
         SpawnFood();
     }
 

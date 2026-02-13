@@ -5,12 +5,14 @@ public class PlayerShooting : MonoBehaviour
     public GameObject bulletPrefab;
     public Transform firePoint;
     public float bulletForce = 10f;
+    public float fireRate = 0.25f;
+    private float nextFireTime = 0f;
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && Time.time >= nextFireTime)
         {
-            Debug.Log("Firing Bullet...");
+            nextFireTime = Time.time + fireRate;
             Shoot();
         }
     }
@@ -18,8 +20,7 @@ public class PlayerShooting : MonoBehaviour
     void Shoot()
     {
         Vector3 spawnPosition = firePoint.position;
-        spawnPosition.z = 0; // 💥 FIX: make bullet visible
-
+        spawnPosition.z = 0; 
         GameObject bullet = Instantiate(bulletPrefab, spawnPosition, firePoint.rotation);
         Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
 

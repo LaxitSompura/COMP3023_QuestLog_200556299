@@ -16,7 +16,7 @@ public class BallController : MonoBehaviour
 
     void Launch()
     {
-        // FIXED: use 'velocity', not 'linearVelocity'
+        
         rb.linearVelocity = new Vector2(Random.Range(0, 2) == 0 ? -1 : 1, Random.Range(-1f, 1f)).normalized * speed;
     }
 

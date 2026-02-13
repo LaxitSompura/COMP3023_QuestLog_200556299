@@ -70,36 +70,45 @@ public class SnakeHead : MonoBehaviour
     {
         GameObject segment = Instantiate(bodyPrefab);
 
-        // Determine offset direction
+        // Determine spawn offset direction
         Vector2 offset = Vector2.zero;
         if (bodySegments.Count >= 2)
         {
-            offset = (Vector2)(bodySegments[bodySegments.Count - 1].position - bodySegments[bodySegments.Count - 2].position).normalized;
+            // Use direction between last 2 segments
+            offset = ((Vector2)(bodySegments[bodySegments.Count - 1].position - bodySegments[bodySegments.Count - 2].position)).normalized;
         }
         else
         {
-            offset = -direction; // Head is the only segment so far
+            // Default to opposite of current direction
+            offset = -direction.normalized;
         }
 
-        // Add some spacing to reduce instant collision
-        segment.transform.position = bodySegments[bodySegments.Count - 1].position + (Vector3)(offset * 1.0f); // You can tweak 1.0f to increase space
+        // Place segment slightly behind last one
+        segment.transform.position = bodySegments[bodySegments.Count - 1].position + (Vector3)(offset * 1.0f); // Adjust 1.0f if needed
 
-        // Temporarily disable tag and collider
+        // Temporarily disable collider and tag to avoid immediate collision
         segment.tag = "Untagged";
         Collider2D col = segment.GetComponent<Collider2D>();
         if (col != null) col.enabled = false;
 
+        // Add to the segment list
         bodySegments.Add(segment.transform);
 
+        // Re-enable collider and tag after short delay
         StartCoroutine(EnableSegmentAfterDelay(segment, col, 0.2f));
     }
 
     IEnumerator EnableSegmentAfterDelay(GameObject segment, Collider2D col, float delay)
     {
         yield return new WaitForSeconds(delay);
-        if (col != null) col.enabled = true;
-        segment.tag = "Body"; // Re-apply tag after delay
+
+        if (segment != null)
+        {
+            segment.tag = "Body";
+            if (col != null) col.enabled = true;
+        }
     }
+
 
 
 

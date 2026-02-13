@@ -2,10 +2,21 @@ using UnityEngine;
 
 public class AsteroidMover : MonoBehaviour
 {
-    public float speed = 2f;
+    public float minSpeed = 1f;
+    public float maxSpeed = 3f;
+
+    private Rigidbody2D rb;
 
     void Start()
     {
-        GetComponent<Rigidbody2D>().linearVelocity = new Vector2(-1f, 1f).normalized * speed;
+        rb = GetComponent<Rigidbody2D>();
+
+        // Random direction
+        Vector2 randomDirection = Random.insideUnitCircle.normalized;
+
+        // Random speed
+        float speed = Random.Range(minSpeed, maxSpeed);
+
+        rb.linearVelocity = randomDirection * speed;
     }
 }
